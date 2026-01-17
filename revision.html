@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Revision Hub | Maths, English & Science</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --primary: #4f46e5;
+  --secondary: #06b6d4;
+  --bg: #0f172a;
+  --card: #111827;
+  --text: #e5e7eb;
+  --accent: #22c55e;
+}
+
+* { box-sizing: border-box; scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(120deg, #020617, #0f172a);
+  color: var(--text);
+}
+
+header {
+  padding: 80px 20px;
+  text-align: center;
+  animation: fadeIn 1.2s ease;
+}
+
+header h1 {
+  font-size: 3rem;
+  margin-bottom: 10px;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+header p {
+  max-width: 700px;
+  margin: auto;
+  font-size: 1.1rem;
+  opacity: 0.85;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  padding: 20px;
+  position: sticky;
+  top: 0;
+  background: rgba(2, 6, 23, 0.9);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+}
+
+nav button {
+  background: transparent;
+  border: 2px solid var(--primary);
+  color: var(--text);
+  padding: 10px 18px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+nav button:hover {
+  background: var(--primary);
+  transform: translateY(-2px);
+}
+
+.search-bar {
+  text-align: center;
+  margin: 20px 0;
+}
+
+.search-bar input {
+  width: 250px;
+  padding: 10px 15px;
+  border-radius: 25px;
+  border: 2px solid var(--primary);
+  outline: none;
+  background: var(--card);
+  color: var(--text);
+}
+
+section {
+  padding: 60px 8%;
+  animation: slideUp 1s ease;
+}
+
+section h2 {
+  font-size: 2.2rem;
+  margin-bottom: 30px;
+  color: var(--secondary);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+}
+
+.card {
+  background: linear-gradient(160deg, var(--card), #020617);
+  padding: 25px;
+  border-radius: 18px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+.card.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.card:hover {
+  transform: translateY(-8px) scale(1.01);
+  box-shadow: 0 30px 60px rgba(0,0,0,0.6);
+  box-shadow: 0 30px 60px rgba(0,0,0,0.6), 0 0 20px var(--accent, #22c55e);
+}
+
+.card h3 {
+  margin-top: 0;
+  color: var(--accent);
+}
+
+.card p, .card li {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  opacity: 0.9;
+}
+
+ul { padding-left: 18px; }
+
+.diagram {
+  margin-top: 15px;
+  padding: 15px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.05);
+  text-align: center;
+  font-size: 0.9rem;
+  border: 1px dashed var(--secondary);
+}
+
+footer {
+  text-align: center;
+  padding: 40px 20px;
+  opacity: 0.7;
+  font-size: 0.9rem;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Revision Hub</h1>
+  <p>Your revision website for <strong>Maths, English and Science</strong>. Clear explanations, key topics and visual learning.</p>
+</header>
+
+<nav>
+  <button onclick="document.getElementById('maths').scrollIntoView()">Maths</button>
+  <button onclick="document.getElementById('english').scrollIntoView()">English</button>
+  <button onclick="document.getElementById('science').scrollIntoView()">Science</button>
+</nav>
+
+<div style="text-align:center; margin-bottom:10px;">
+  <button onclick="filterSection('all')">All</button>
+  <button onclick="filterSection('maths')">Maths</button>
+  <button onclick="filterSection('english')">English</button>
+  <button onclick="filterSection('science')">Science</button>
+</div>
+
+<div class="search-bar">
+  <input type="text" id="topicSearch" placeholder="Search for a topic..." onkeyup="searchTopics()" />
+</div>
+
+<div id="toc" style="position:fixed; top:120px; left:20px; background:rgba(2,6,23,0.9); padding:15px; border-radius:12px; z-index:1000;">
+  <h3>Contents</h3>
+  <ul style="list-style:none; padding:0;">
+    <li><a href="#maths" style="color:var(--text); text-decoration:none;">Maths</a></li>
+    <li><a href="#english" style="color:var(--text); text-decoration:none;">English</a></li>
+    <li><a href="#science" style="color:var(--text); text-decoration:none;">Science</a></li>
+  </ul>
+</div>
+
+<!-- ================= MATHS ================= -->
+<section id="maths" class="active">
+<h2>📐 Maths</h2>
+<div class="grid">
+  <!-- Old topics omitted for brevity, keep existing cards here -->
+
+  <!-- New Topics -->
+  <div class="card">
+    <h3>Probability</h3>
+    <p>Probability is the measure of how likely an event is to occur, often expressed as a fraction, decimal, or percentage. It helps predict outcomes in games, experiments, and real-life events.</p>
+    <ul>
+      <li>Simple probability</li>
+      <li>Combined events</li>
+      <li>Expected outcomes</li>
+    </ul>
+    <div class="diagram">Dice roll: 1/6</div>
+  </div>
+
+  <div class="card">
+  <h3>Probability Spinner</h3>
+  <p>Spin the wheel to explore probability. Shows random outcomes for chance events.</p>
+  <canvas id="spinnerCanvas" width="250" height="150" style="border:1px solid var(--secondary); border-radius:12px;"></canvas>
+  <button onclick="spinSpinner()" style="margin-top:10px; padding:6px 12px; border-radius:8px; border:none; background:var(--primary); color:white; cursor:pointer;">Spin</button>
+</div>
+
+  <div class="card">
+    <h3>Coordinates & Graphs</h3>
+    <p>Coordinates represent points on a grid using (x, y) values. Graphs are visual ways to display data or relationships between variables.</p>
+    <ul>
+      <li>Plot points</li>
+      <li>Read line graphs</li>
+      <li>Interpret curves</li>
+    </ul>
+    <div class="diagram">x-y plane example</div>
+  </div>
+
+  <div class="card">
+  <h3>Interactive Line Graph</h3>
+  <p>Move the slider to see how the line graph changes. Helps understand gradient and intercepts.</p>
+  <canvas id="graphCanvas" width="250" height="150" style="border:1px solid var(--secondary); border-radius:12px;"></canvas>
+  <input type="range" min="1" max="10" value="2" id="slopeSlider" style="width:100%; margin-top:10px;">
+</div>
+
+  <div class="card">
+    <h3>Perimeter & Area</h3>
+    <p>Perimeter is the distance around a shape; area is the space inside it. These concepts are used in construction, design, and everyday measurements.</p>
+    <ul>
+      <li>Rectangle & square</li>
+      <li>Circle area</li>
+      <li>Compound shapes</li>
+    </ul>
+    <div class="diagram">Rectangle: L×W</div>
+  </div>
+
+  <div class="card">
+    <h3>Angles</h3>
+    <p>Angles are measured in degrees and found in shapes, lines, and triangles. Rules help calculate missing angles.</p>
+    <ul>
+      <li>Triangle angles</li>
+      <li>Angles on a straight line</li>
+      <li>Angles in polygons</li>
+    </ul>
+    <div class="diagram">Triangle angles sum 180°</div>
+  </div>
+
+  <div class="card">
+    <h3>Transformations</h3>
+    <p>Transformations change shapes in geometry, including translation, rotation, reflection, and enlargement. They preserve or modify shape properties.</p>
+    <ul>
+      <li>Translation</li>
+      <li>Rotation</li>
+      <li>Reflection & enlargement</li>
+    </ul>
+    <div class="diagram">Shape rotated 90°</div>
+  </div>
+</div>
+
+ <div class="grid">
+    <div class="card">
+      <h3>Algebra Basics</h3>
+      <p>Algebra is a branch of mathematics that uses symbols to represent numbers and relationships, allowing us to solve equations and understand patterns.
+What is Algebra?
+Algebra involves using letters (variables) to represent unknown values in mathematical expressions and equations. For example, in the equation 
+x
++
+10
+=
+0
+x+10=0, 
+x
+x is the variable we want to solve for. Algebra allows us to model real-world situations and solve problems systematically.</p>
+      <ul>
+        <li>Simplifying expressions</li>
+        <li>Substitution</li>
+        <li>Solving equations</li>
+      </ul>
+      <div class="diagram">Example: 2x + 3 = 11 → x = 4</div>
+    </div>
+
+    <div class="card">
+      <h3>Fractions, Decimals & Percentages</h3>
+      <p>Fractions, decimals, and percentages are different ways to represent parts of a whole. Fractions express a part of a whole as a ratio of two numbers (e.g., 1/2). Decimals represent fractions in a base-10 system (e.g., 0.5 for 1/2). Percentages express a fraction out of 100 (e.g., 50% for 1/2). These concepts are interconnected; for example, to convert a percentage to a fraction, divide by 100 and simplify. Understanding these relationships is essential for solving problems involving ratios, discounts, and other real-world applications.</p>
+      <ul>
+        <li>Convert between all three</li>
+        <li>Find percentages of amounts</li>
+        <li>Real-life money problems</li>
+      </ul>
+      <div class="diagram">50% = 1/2 = 0.5</div>
+    </div>
+
+     <div class="card">
+      <h3>Geometry</h3>
+      <p>Geometry is a branch of mathematics that studies the properties, shapes, and relationships of points, lines, surfaces, and solids in space. It involves understanding concepts such as angles, lengths, areas, and volumes, as well as exploring how different shapes interact with each other. Geometry can be divided into several branches, including Euclidean geometry, which deals with flat surfaces and classical shapes; non-Euclidean geometries, which explore curved spaces; and analytic geometry, where algebra is used to describe geometric figures. Essentially, geometry helps us understand and describe the spatial structure of the world around us.</p>
+      <ul>
+        <li>Angle rules</li>
+        <li>Area & perimeter</li>
+        <li>Volume of 3D shapes</li>
+      </ul>
+      <div class="diagram">Triangle angles add to 180°</div>
+    </div>
+
+    <div class="card">
+  <h3>Interactive Triangle</h3>
+  <p>Drag the triangle's points to change its shape and see how the area changes.</p>
+  <canvas id="triangleCanvas" width="250" height="200" style="background:rgba(255,255,255,0.05); border-radius:12px;"></canvas>
+  <div class="diagram" id="triangleArea">Area: 0</div>
+    </div>
+
+     <div class="card">
+      <h3>Ratios</h3>
+      <p>A ratio is a way to compare two or more quantities, showing how much of one thing there is relative to another. It is often expressed using a colon, such as 3:2, or as a fraction, like 3/2. Ratios can help describe proportions in everyday life, such as the mix of ingredients in a recipe, the distribution of students in different classes, or the relationship between distances and speeds. Understanding ratios enables better decisions in scaling, sharing, and comparing quantities accurately and efficiently.</p>
+      <ul>
+        <li>Simplifying ratios</li>
+        <li>Sharing amounts</li>
+        <li>Ratio tables</li>
+      </ul>
+      <div class="diagram">2 : 4 → 1 : 2</div>
+    </div>
+
+     <div class="card">
+      <h3>Graphs</h3>
+      <p>Graphs are visual representations of data that help convey information quickly and clearly. They use axes, lines, bars, points, or other symbols to show relationships, trends, and patterns between variables, making it easier to interpret numerical information and compare values. Common types include line graphs for showing trends over time, bar graphs for comparing quantities, and pie charts for illustrating proportions, all of which allow viewers to grasp key insights at a glance.</p>
+      <ul>
+        <li>Line graphs</li>
+        <li>Coordinates</li>
+        <li>Real-life interpretation</li>
+      </ul>
+      <div class="diagram">y = 2x + 1</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ENGLISH ================= -->
+<section id="english">
+<h2>📘 English</h2>
+<div class="grid">
+  <!-- Old topics omitted for brevity -->
+
+  <!-- New Topics -->
+  <div class="card">
+    <h3>Tone & Mood</h3>
+    <p>Tone is the writer’s attitude; mood is the feeling created for the reader. Both help convey meaning and emotion.</p>
+    <ul>
+      <li>Identify tone</li>
+      <li>Recognize mood</li>
+      <li>Use clues from word choice</li>
+    </ul>
+    <div class="diagram">Dark vs light imagery</div>
+  </div>
+
+  <div class="card">
+    <h3>Characterisation</h3>
+    <p>Characterisation is how authors reveal personalities, traits, and motivations through actions, dialogue, and thoughts.</p>
+    <ul>
+      <li>Direct vs indirect</li>
+      <li>Dialogue analysis</li>
+      <li>Character arcs</li>
+    </ul>
+    <div class="diagram">Character map example</div>
+  </div>
+
+  <div class="card">
+    <h3>Themes</h3>
+    <p>Themes are the central ideas or messages explored in a text, often reflecting on society, human nature, or morals.</p>
+    <ul>
+      <li>Identify themes</li>
+      <li>Relate to characters/events</li>
+      <li>Connect to real life</li>
+    </ul>
+    <div class="diagram">Theme web</div>
+  </div>
+
+  <div class="card">
+  <h3>Word Cloud</h3>
+  <p>Important keywords for a text. Words grow/shrink to show frequency.</p>
+  <canvas id="wordCloud" width="250" height="150" style="border:1px solid var(--secondary); border-radius:12px;"></canvas>
+</div>
+
+  <div class="card">
+    <h3>Context</h3>
+    <p>Context includes the historical, cultural, and social environment of a text, affecting its meaning and interpretation.</p>
+    <ul>
+      <li>Historical setting</li>
+      <li>Social influences</li>
+      <li>Author background</li>
+    </ul>
+    <div class="diagram">Timeline example</div>
+  </div>
+
+  <div class="card">
+    <h3>Punctuation for Effect</h3>
+    <p>Punctuation can create pauses, emphasis, and emotion, enhancing clarity and style in writing.</p>
+    <ul>
+      <li>Colons & semicolons</li>
+      <li>Dashes & ellipses</li>
+      <li>Exclamation & question marks</li>
+    </ul>
+    <div class="diagram">Example: Pause for effect ...</div>
+  </div>
+</div>
+
+ <div class="grid">
+    <div class="card">
+      <h3>Creative Writing</h3>
+      <p>Creative writing goes beyond factual or technical writing by focusing on storytelling, character development, personal voice, and the evocation of emotion or imagery. It encourages originality and creativity, allowing writers to explore experiences, ideas, or worlds in ways that engage readers’ imagination. Techniques such as metaphor, dialogue, perspective, and plot structure are commonly used to craft compelling narratives, whether in novels, short stories, poems, or scripts. The goal of creative writing is not only to inform but to entertain, provoke thought, or evoke feeling, making it a versatile and expressive form of literary art.</p>
+      <ul>
+        <li>Metaphors & similes</li>
+        <li>Show, don’t tell</li>
+        <li>Strong openings</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Language Techniques</h3>
+      <p>Language techniques are specific methods writers use to convey meaning, create effects, and engage readers. These include figurative language like metaphors and similes, which compare ideas to enhance understanding; imagery, which evokes sensory experiences; alliteration and assonance, which create rhythm and mood; repetition, emphasizing key points; personification, giving human qualities to non-human elements; and irony, where words or situations imply the opposite of their literal meaning. By employing these techniques, authors can enrich narratives, highlight themes, and influence the emotional and intellectual responses of their audience.</p>
+      <ul>
+        <li>Personification</li>
+        <li>Alliteration</li>
+        <li>Emotive language</li>
+      </ul>
+      <p>Used to influence the reader’s emotions.</p>
+    </div>
+
+    <div class="card">
+      <h3>Reading Skills</h3>
+      <p>Reading skills encompass several key components: decoding, which is recognizing words and letters; fluency, which involves reading smoothly and at an appropriate pace; comprehension, the ability to grasp the main ideas, details, and inferences; and critical thinking, which allows readers to analyze, evaluate, and synthesize information. These skills enable individuals to make sense of written material, enhance learning across subjects, and develop communication and problem-solving abilities.</p>
+      <ul>
+        <li>Inference</li>
+        <li>Retrieval</li>
+        <li>Summarising</li>
+      </ul>
+      <p>Always refer back to the text.</p>
+    </div>
+
+     <div class="card">
+      <h3>SPaG</h3>
+      <p>SpaG stands for Spelling, Punctuation, and Grammar, which are fundamental components of written English used to assess and improve the correctness and clarity of writing. It is frequently emphasized in educational settings, particularly in schools, where students are evaluated on their ability to spell words correctly, use punctuation marks appropriately, and construct grammatically accurate sentences.</p>
+      <ul>
+        <li>Sentence types</li>
+        <li>Punctuation</li>
+        <li>Tenses</li>
+      </ul>
+    </div>
+
+   <div class="card">
+  <h3>Sentence Builder</h3>
+  <p>Drag words to make a correct sentence. Interactive way to practise grammar.</p>
+
+  <!-- Word bank -->
+  <div id="wordBank" style="display:flex; gap:10px; flex-wrap:wrap; padding:10px; background:rgba(255,255,255,0.05); border-radius:12px;">
+    <span draggable="true" class="word" style="padding:5px 10px; background:var(--primary); border-radius:5px; cursor:pointer;">The</span>
+    <span draggable="true" class="word" style="padding:5px 10px; background:var(--secondary); border-radius:5px; cursor:pointer;">cat</span>
+    <span draggable="true" class="word" style="padding:5px 10px; background:var(--accent); border-radius:5px; cursor:pointer;">sat</span>
+    <span draggable="true" class="word" style="padding:5px 10px; background:var(--primary); border-radius:5px; cursor:pointer;">on</span>
+    <span draggable="true" class="word" style="padding:5px 10px; background:var(--secondary); border-radius:5px; cursor:pointer;">the</span>
+    <span draggable="true" class="word" style="padding:5px 10px; background:var(--accent); border-radius:5px; cursor:pointer;">mat</span>
+  </div>
+
+  <!-- Drop zone -->
+  <div id="dropZone" style="min-height:40px; margin-top:15px; padding:10px; border:2px dashed var(--secondary); border-radius:12px;">
+    Drop words here
+  </div>
+</div>
+
+    <div class="card">
+      <h3>Structure</h3>
+      <p>In English, structure is how a text is organised to make it clear and interesting for the reader. It includes things like paragraphing, the order of events, beginnings and endings, and how tension or suspense is built. A well-structured text guides the reader smoothly through ideas and makes the writing more effective.</p>
+      <ul>
+        <li>Paragraphing</li>
+        <li>Beginnings & endings</li>
+        <li>Tension</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SCIENCE ================= -->
+<section id="science">
+<h2>🔬 Science</h2>
+<div class="grid">
+  <!-- Old topics omitted for brevity -->
+
+  <!-- New Topics -->
+  <div class="card">
+    <h3>Photosynthesis</h3>
+    <p>Photosynthesis is the process plants use to convert sunlight, water, and carbon dioxide into glucose and oxygen.</p>
+    <ul>
+      <li>Reactants: CO₂ + H₂O</li>
+      <li>Products: Glucose + O₂</li>
+      <li>Chloroplasts role</li>
+    </ul>
+    <div class="diagram">Sunlight → Leaves → Glucose</div>
+  </div>
+
+  <div class="card">
+    <h3>Respiration</h3>
+    <p>Respiration releases energy from glucose to power cells, producing carbon dioxide and water as by-products.</p>
+    <ul>
+      <li>Aerobic vs anaerobic</li>
+      <li>Glucose breakdown</li>
+      <li>Energy transfer</li>
+    </ul>
+    <div class="diagram">Glucose + O₂ → Energy + CO₂ + H₂O</div>
+  </div>
+
+  <div class="card">
+  <h3>Energy Flow</h3>
+  <p>Shows how energy transfers between objects. Animated arrows move to show flow.</p>
+  <canvas id="energyCanvas" width="250" height="150" style="border:1px solid var(--secondary); border-radius:12px;"></canvas>
+</div>
+
+  <div class="card">
+    <h3>Atoms & Elements</h3>
+    <p>Atoms are the smallest units of matter. Elements are made of one type of atom and combine to form compounds.</p>
+    <ul>
+      <li>Protons, neutrons, electrons</li>
+      <li>Atomic number & mass</li>
+      <li>Periodic table basics</li>
+    </ul>
+    <div class="diagram">Atom structure example</div>
+  </div>
+
+  <div class="card">
+  <h3>Atom Animation</h3>
+  <p>Electrons orbit around the nucleus. Interactive visualization of atomic structure.</p>
+  <canvas id="atomCanvas" width="250" height="150" style="border:1px solid var(--secondary); border-radius:12px;"></canvas>
+</div>
+
+  <div class="card">
+    <h3>Chemical Reactions</h3>
+    <p>Chemical reactions involve rearranging atoms to form new substances, following the law of conservation of mass.</p>
+    <ul>
+      <li>Reactants → Products</li>
+      <li>Exothermic vs endothermic</li>
+      <li>Indicators & balancing</li>
+    </ul>
+    <div class="diagram">A + B → AB</div>
+  </div>
+
+  <div class="card">
+    <h3>Waves</h3>
+    <p>Waves transfer energy without transferring matter. Sound and light are examples, with properties like frequency, amplitude, and speed.</p>
+    <ul>
+      <li>Transverse & longitudinal</li>
+      <li>Wave speed = frequency × wavelength</li>
+      <li>Applications in real life</li>
+    </ul>
+    <div class="diagram">Wave diagram example</div>
+  </div>
+</div>
+
+<div class="grid">
+    <div class="card">
+      <h3>Cells</h3>
+      <p>Cells are the basic building blocks of all living things. Every organism, from tiny bacteria to humans, is made up of cells. Cells have different parts with specific jobs: the nucleus controls the cell and contains DNA, the cytoplasm is where chemical reactions happen, and the cell membrane controls what enters and leaves the cell. Plant cells also have a cell wall for support and chloroplasts for photosynthesis. Understanding cells helps explain how living things grow, reproduce, and function.</p>
+      <ul>
+        <li>Nucleus</li>
+        <li>Cytoplasm</li>
+        <li>Cell membrane</li>
+      </ul>
+      <div class="diagram">Animal vs Plant Cells</div>
+    </div>
+
+    <div class="card">
+      <h3>Forces</h3>
+      <p>Forces are pushes or pulls that can change the motion of an object. They can make things start moving, stop, speed up, slow down, or change direction. Common forces include gravity (pulls objects toward the Earth), friction (resists motion between surfaces), air resistance (slows objects moving through air), and tension (force in a stretched string or rope). Forces are measured in newtons (N) and often work in pairs, as described by Newton’s laws of motion.</p>
+      <ul>
+        <li>Gravity</li>
+        <li>Friction</li>
+        <li>Air resistance</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Energy</h3>
+      <p>Energy is the ability to do work or cause change. It exists in different forms, such as kinetic energy (energy of movement), potential energy (stored energy), thermal energy (heat), chemical energy (in food or fuel), and electrical energy. Energy cannot be created or destroyed—it can only be transferred or transformed from one form to another. For example, a moving car converts chemical energy from fuel into kinetic energy and heat.</p>
+      <ul>
+        <li>Kinetic</li>
+        <li>Thermal</li>
+        <li>Electrical</li>
+      </ul>
+      <p>Energy cannot be created or destroyed.</p>
+    </div>
+
+
+    <div class="card">
+      <h3>Particles</h3>
+      <p>Particles are the tiny building blocks that make up all matter. Everything around us—solids, liquids, and gases—is made of particles. In a solid, particles are tightly packed and vibrate in place. In a liquid, particles are close but can move past each other, giving the liquid a definite volume but no fixed shape. In a gas, particles are far apart and move freely, so gases can expand to fill any space. Understanding particles helps explain properties like density, diffusion, and changes of state.</p>
+      <ul>
+        <li>Solid</li>
+        <li>Liquid</li>
+        <li>Gas</li>
+      </ul>
+    </div>
+
+    <div class="card">
+  <h3>Particles Simulation</h3>
+  <p>See how particles move in solids, liquids, and gases. Click “Start” to animate!</p>
+  <canvas id="particlesCanvas" width="250" height="150" style="border:1px solid var(--secondary); border-radius:12px;"></canvas>
+  <button onclick="startParticles()" style="margin-top:10px; padding:5px 10px; border-radius:8px; border:none; background:var(--primary); color:white; cursor:pointer;">Start</button>
+</div>
+
+    <div class="card">
+      <h3>Earth & Space</h3>
+      <p>Earth and Space is the study of our planet, the solar system, and the universe beyond. It explains day and night caused by the Earth’s rotation, the seasons caused by the tilt of the Earth’s axis, and the movement of planets around the Sun. Gravity keeps planets, moons, and satellites in orbit. Studying Earth and Space also helps us understand phenomena like eclipses, tides, and the life cycles of stars.</p>
+      <ul>
+        <li>Planets</li>
+        <li>Day & night</li>
+        <li>Gravity</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+<p>Revision Hub © 2026 | Revise Smart, Learn Better 🚀</p>
+</footer>
+
+<script>
+function searchTopics() {
+  const query = document.getElementById('topicSearch').value.toLowerCase();
+  document.querySelectorAll('section').forEach(section => {
+    section.querySelectorAll('.card').forEach(card => {
+      const text = card.textContent.toLowerCase();
+      card.style.display = text.includes(query) ? 'block' : 'none';
+    });
+  });
+}
+
+const cards = document.querySelectorAll('.card');
+function animateCards() {
+  cards.forEach(card => {
+    const rect = card.getBoundingClientRect();
+    if (rect.top < window.innerHeight - 50) card.classList.add('show');
+  });
+}
+window.addEventListener('scroll', animateCards);
+window.addEventListener('load', animateCards);
+
+// === PARTICLE SIMULATION ===
+const canvas = document.getElementById('particlesCanvas');
+const ctx = canvas.getContext('2d');
+let particles = [];
+
+function createParticles() {
+  particles = [];
+  for(let i=0;i<50;i++){
+    particles.push({
+      x: Math.random()*canvas.width,
+      y: Math.random()*canvas.height,
+      vx: (Math.random()-0.5)*2,
+      vy: (Math.random()-0.5)*2,
+      radius: 3
+    });
+  }
+}
+
+function drawParticles() {
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  particles.forEach(p=>{
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.radius,0,Math.PI*2);
+    ctx.fillStyle = '#22c55e';
+    ctx.fill();
+    p.x += p.vx;
+    p.y += p.vy;
+
+    // Bounce off walls
+    if(p.x<0||p.x>canvas.width)p.vx*=-1;
+    if(p.y<0||p.y>canvas.height)p.vy*=-1;
+  });
+  requestAnimationFrame(drawParticles);
+}
+
+function startParticles(){
+  createParticles();
+  drawParticles();
+}
+
+function filterSection(sectionId){
+  document.querySelectorAll('section').forEach(sec=>{
+    sec.style.display = (sectionId==='all'||sec.id===sectionId)?'block':'none';
+  });
+}
+
+const graphCanvas = document.getElementById('graphCanvas');
+const graphCtx = graphCanvas.getContext('2d');
+const slopeSlider = document.getElementById('slopeSlider');
+
+function drawLineGraph(slope){
+  graphCtx.clearRect(0,0,graphCanvas.width,graphCanvas.height);
+  graphCtx.beginPath();
+  graphCtx.moveTo(0, graphCanvas.height - slope*10);
+  graphCtx.lineTo(graphCanvas.width, graphCanvas.height - slope*graphCanvas.width/30);
+  graphCtx.strokeStyle = '#22c55e';
+  graphCtx.lineWidth = 3;
+  graphCtx.stroke();
+}
+
+slopeSlider.addEventListener('input', ()=>{
+  drawLineGraph(Number(slopeSlider.value));
+});
+
+drawLineGraph(Number(slopeSlider.value));
+
+const wcCanvas = document.getElementById('wordCloud');
+const wcCtx = wcCanvas.getContext('2d');
+const words = ['Character','Tone','Mood','Theme','Conflict','Dialogue','Setting'];
+function drawWordCloud(){
+  wcCtx.clearRect(0,0,wcCanvas.width,wcCanvas.height);
+  words.forEach((word,i)=>{
+    wcCtx.font = `${10+Math.random()*20}px Arial`;
+    wcCtx.fillStyle = `hsl(${i*50},70%,50%)`;
+    wcCtx.fillText(word, Math.random()*wcCanvas.width*0.7, Math.random()*wcCanvas.height*0.8);
+  });
+}
+setInterval(drawWordCloud, 1500);
+
+const atomCanvas = document.getElementById('atomCanvas');
+const atomCtx = atomCanvas.getContext('2d');
+const centerX = atomCanvas.width/2;
+const centerY = atomCanvas.height/2;
+let angle = 0;
+
+function drawAtom(){
+  atomCtx.clearRect(0,0,atomCanvas.width,atomCanvas.height);
+  // Nucleus
+  atomCtx.beginPath();
+  atomCtx.arc(centerX,centerY,10,0,Math.PI*2);
+  atomCtx.fillStyle = '#4f46e5';
+  atomCtx.fill();
+
+  // Electron orbit
+  const radius = 40;
+  const electronX = centerX + radius*Math.cos(angle);
+  const electronY = centerY + radius*Math.sin(angle);
+  atomCtx.beginPath();
+  atomCtx.arc(electronX,electronY,5,0,Math.PI*2);
+  atomCtx.fillStyle = '#22c55e';
+  atomCtx.fill();
+
+  angle += 0.05;
+  requestAnimationFrame(drawAtom);
+}
+drawAtom();
+
+const energyCanvas = document.getElementById('energyCanvas');
+const energyCtx = energyCanvas.getContext('2d');
+let arrowX = 0;
+
+function drawEnergyFlow(){
+  energyCtx.clearRect(0,0,energyCanvas.width,energyCanvas.height);
+
+  // Objects
+  energyCtx.fillStyle = '#4f46e5';
+  energyCtx.fillRect(30,60,50,30);
+  energyCtx.fillStyle = '#06b6d4';
+  energyCtx.fillRect(220,60,50,30);
+
+  // Moving arrow
+  energyCtx.beginPath();
+  energyCtx.moveTo(80 + arrowX,75);
+  energyCtx.lineTo(90 + arrowX,75);
+  energyCtx.lineTo(85 + arrowX,70);
+  energyCtx.moveTo(90 + arrowX,75);
+  energyCtx.lineTo(85 + arrowX,80);
+  energyCtx.strokeStyle = '#22c55e';
+  energyCtx.lineWidth = 3;
+  energyCtx.stroke();
+
+  arrowX += 2;
+  if(arrowX>130) arrowX = 0;
+
+  requestAnimationFrame(drawEnergyFlow);
+}
+drawEnergyFlow();
+
+const spinnerCanvas = document.getElementById('spinnerCanvas');
+const spinnerCtx = spinnerCanvas.getContext('2d');
+const segments = ['1','2','3','4','5','6'];
+let = 0;
+
+function drawSpinner(){
+  spinnerCtx.clearRect(0,0,spinnerCanvas.width,spinnerCanvas.height);
+  const centerX = spinnerCanvas.width/2;
+  const centerY = spinnerCanvas.height/2;
+  const radius = 60;
+  const segAngle = (2*Math.PI)/segments.length;
+
+  segments.forEach((num,i)=>{
+    spinnerCtx.beginPath();
+    spinnerCtx.moveTo(centerX,centerY);
+    spinnerCtx.arc(centerX,centerY,radius,i*segAngle + angle,(i+1)*segAngle + angle);
+    spinnerCtx.fillStyle = `hsl(${i*60},70%,60%)`;
+    spinnerCtx.fill();
+    spinnerCtx.stroke();
+    // Text
+    spinnerCtx.fillStyle = '#000';
+    spinnerCtx.font = '14px Arial';
+    const textAngle = i*segAngle + segAngle/2 + angle;
+    const textX = centerX + radius/2*Math.cos(textAngle);
+    const textY = centerY + radius/2*Math.sin(textAngle);
+    spinnerCtx.fillText(num,textX-5,textY+5);
+  });
+
+  // Arrow
+  spinnerCtx.beginPath();
+  spinnerCtx.moveTo(centerX,centerY-70);
+  spinnerCtx.lineTo(centerX-5,centerY-60);
+  spinnerCtx.lineTo(centerX+5,centerY-60);
+  spinnerCtx.fillStyle = '#fff';
+  spinnerCtx.fill();
+}
+
+function spinSpinner(){
+  let spins = 0;
+  function animateSpin(){
+    angle += 0.3;
+    drawSpinner();
+    spins++;
+    if(spins<60) requestAnimationFrame(animateSpin);
+  }
+  animateSpin();
+}
+
+drawSpinner();
+
+
+const canvasTri = document.getElementById('triangleCanvas');
+const ctxTri = canvasTri.getContext('2d');
+
+let points = [
+  {x:50, y:150}, 
+  {x:250, y:150}, 
+  {x:150, y:50}
+];
+let draggingPoint = null;
+
+canvasTri.addEventListener('mousedown', e => {
+  points.forEach((p,i) => {
+    if(Math.hypot(e.offsetX-p.x, e.offsetY-p.y) < 10) draggingPoint = i;
+  });
+});
+
+canvasTri.addEventListener('mouseup', () => draggingPoint = null);
+canvasTri.addEventListener('mousemove', e => {
+  if(draggingPoint !== null){
+    points[draggingPoint].x = e.offsetX;
+    points[draggingPoint].y = e.offsetY;
+    drawTriangle();
+  }
+});
+
+function calculateArea(p){
+  // Shoelace formula for triangle area
+  const [a,b,c] = p;
+  return Math.abs((a.x*(b.y-c.y)+b.x*(c.y-a.y)+c.x*(a.y-b.y))/2).toFixed(1);
+}
+
+function drawTriangle(){
+  ctxTri.clearRect(0,0,canvasTri.width,canvasTri.height);
+  ctxTri.fillStyle = 'rgba(79,70,229,0.2)';
+  ctxTri.strokeStyle = '#22c55e';
+  ctxTri.lineWidth = 2;
+  ctxTri.beginPath();
+  ctxTri.moveTo(points[0].x, points[0].y);
+  ctxTri.lineTo(points[1].x, points[1].y);
+  ctxTri.lineTo(points[2].x, points[2].y);
+  ctxTri.closePath();
+  ctxTri.fill();
+  ctxTri.stroke();
+  
+  // Draw points
+  ctxTri.fillStyle = '#06b6d4';
+  points.forEach(p => ctxTri.beginPath(), ctxTri.arc(p.x,p.y,6,0,Math.PI*2), ctxTri.fill());
+  
+  document.getElementById('triangleArea').textContent = 'Area: ' + calculateArea(points);
+}
+
+drawTriangle();
+</script>
+</script>
+
+</body>
+</html>
